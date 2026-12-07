@@ -276,7 +276,7 @@ body.ev-open #evento{display:block}
 .mosaic .ph:nth-child(4){grid-row:span 2}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
 .stats div{border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:18px 20px}
-.stats b{display:block;font-size:30px;line-height:36px;color:#fff;font-weight:700}
+.stats b{display:block;font-size:26px;line-height:34px;color:#fff;font-weight:700}
 .stats span{font-size:13px;line-height:19px}
 .equip{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;background:#fff;border:1px solid #e8edef;border-radius:12px;padding:18px;margin-top:30px}
 .equip .ei{background:#fff;border-radius:8px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center;border:1px solid #f0f3f4}
@@ -421,7 +421,7 @@ body.ev-open #evento{display:block}
       </div>
       <div class="mosaic reveal" id="mosaic"></div>
       <div class="stats reveal">
-        <div><b>8</b><span>vagas por turma, para cada aluno praticar com o equipamento</span></div>
+        <div><b>Vagas limitadas</b><span>turmas reduzidas, para cada aluno praticar com o equipamento</span></div>
         <div><b>11</b><span>turmas programadas na agenda 2027</span></div>
         <div><b>28</b><span>edições do Encontro Vitek de Tecnologias Preditivas</span></div>
         <div><b>100%</b><span>presencial, com certificado de conclusão</span></div>
@@ -734,7 +734,7 @@ function renderFeatured(){
       </ul>
       <div class="actions">
         <a class="btn lg" href="#/evento/${e.slug}">Inscreva-se ${ICON.arrow}</a>
-        <span class="vagas"><i></i>${e.vagas} vagas disponíveis</span>
+        <span class="vagas"><i></i>Vagas limitadas</span>
       </div>
     </div>`;
   $("#featGal").innerHTML=e.galeria.map(k=>fig(k,"ph reveal")).join("");
@@ -757,7 +757,7 @@ function renderTrack(){
         <span class="tech">${e.techCurto||e.tech}</span>
         <h3>${e.curto}</h3>
         <div class="meta"><span>${ICON.cal}${periodo(e)}</span><span>${ICON.clock}${e.carga} · ${e.dias} dias</span><span>${ICON.pin}${e.local}</span></div>
-        <div class="foot"><span class="vagas"><i></i>${e.vagas} vagas</span><span class="more">Inscreva-se ${ICON.arrow}</span></div>
+        <div class="foot"><span class="vagas"><i></i>Vagas limitadas</span><span class="more">Inscreva-se ${ICON.arrow}</span></div>
       </div>
     </a>`).join("");
   updateNav();
@@ -775,7 +775,7 @@ $("#track").addEventListener("scroll",()=>requestAnimationFrame(updateNav),{pass
 window.addEventListener("resize",updateNav);
 
 /* ---------- calendário completo ---------- */
-$("#agendaRows").innerHTML=AGENDA.map(e=>`<tr class="${e.d1<hoje?"past":""}"><td>${periodo(e).replace(/ de \d{4}$/,"")}</td><td>${e.titulo}</td><td>${e.local}</td><td>${e.dias} dias</td><td>${e.vagas} lugares</td><td>${e.d1<hoje?"Encerrado":`<a href="#/evento/${e.slug}">Inscrever</a>`}</td></tr>`).join("");
+$("#agendaRows").innerHTML=AGENDA.map(e=>`<tr class="${e.d1<hoje?"past":""}"><td>${periodo(e).replace(/ de \d{4}$/,"")}</td><td>${e.titulo}</td><td>${e.local}</td><td>${e.dias} dias</td><td>Limitadas</td><td>${e.d1<hoje?"Encerrado":`<a href="#/evento/${e.slug}">Inscrever</a>`}</td></tr>`).join("");
 $("#btnAgenda").onclick=()=>$("#agendaBox").classList.toggle("open");
 
 /* ---------- página de cada evento ---------- */
@@ -795,7 +795,7 @@ function renderEvento(e){
           <div><small>Data</small><b>${periodo(e)}</b></div>
           <div><small>Carga horária</small><b>${e.carga} · ${e.dias} dias</b></div>
           <div><small>Local</small><b>${e.local}</b></div>
-          <div><small>Vagas</small><b>${e.vagas} lugares disponíveis</b></div>
+          <div><small>Vagas</small><b>Vagas limitadas</b></div>
         </div>
       </div>
       <div class="form-card" id="formCard">
@@ -808,7 +808,7 @@ function renderEvento(e){
             <div class="field"><label for="f-whats">WhatsApp*</label><input id="f-whats" name="whatsapp" required inputmode="tel" autocomplete="tel" placeholder="(31) 9 0000-0000"></div>
             <div class="field"><label for="f-empresa">Empresa*</label><input id="f-empresa" name="empresa" required autocomplete="organization"></div>
             <div class="field"><label for="f-cargo">Cargo</label><input id="f-cargo" name="cargo" autocomplete="organization-title"></div>
-            <div class="field"><label for="f-qtd">Nº de participantes</label><select id="f-qtd" name="participantes">${Array.from({length:e.vagas},(_,i)=>`<option>${i+1}</option>`).join("")}</select></div>
+            <div class="field"><label for="f-qtd">Nº de participantes</label><select id="f-qtd" name="participantes">${["1","2","3","4","5 ou mais"].map(o=>`<option>${o}</option>`).join("")}</select></div>
             <div class="field"><label for="f-cidade">Cidade / UF</label><input id="f-cidade" name="cidade" autocomplete="address-level2"></div>
             <div class="field full"><label for="f-obs">Observações</label><textarea id="f-obs" name="observacoes" placeholder="Nomes dos demais participantes, dúvidas, necessidade de nota fiscal..."></textarea></div>
           </div>
@@ -849,7 +849,7 @@ function renderEvento(e){
           <li>${ICON.cal}<span>${periodo(e)}</span></li>
           <li>${ICON.clock}<span>${e.carga} · ${e.dias} dias</span></li>
           <li>${ICON.pin}<span>${e.local}</span></li>
-          <li>${ICON.seat}<span>${e.vagas} lugares disponíveis · turmas reduzidas</span></li>
+          <li>${ICON.seat}<span>Vagas limitadas · turmas reduzidas</span></li>
           <li>${ICON.award}<span>${e.certificado}</span></li>
         </ul>
         ${outras.length?`<h4 style="margin-top:22px">Outras turmas em 2027</h4><ul>${outras.map(o=>`<li>${ICON.cal}<a href="#/evento/${o.slug}" style="color:var(--accent);font-weight:700">${periodo(o)}</a></li>`).join("")}</ul>`:""}
