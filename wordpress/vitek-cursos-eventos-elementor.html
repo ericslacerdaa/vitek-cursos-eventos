@@ -153,6 +153,9 @@ html{overflow-x:clip}
 #vk-ev .agenda td:first-child{font-weight:700;color:var(--primary);white-space:nowrap}
 #vk-ev .agenda td a{color:var(--accent);font-weight:700}
 #vk-ev .agenda tr.past td{opacity:.45}
+#vk-ev .agenda tr.enc td{background:#69A1AD1f}
+#vk-ev .agenda tr.enc b{color:var(--primary)}
+#vk-ev .agenda tr.enc .tag{margin-right:6px;font-size:10px;padding:4px 8px}
 #vk-ev .about{padding:90px 0;background:#fff}
 #vk-ev .about-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center}
 #vk-ev .about .photo{position:relative;display:flex;justify-content:center}
@@ -696,7 +699,7 @@ const hoje=new Date();
 const futuros=AGENDA.filter(e=>e.d1>=hoje);
 const destaque=futuros.find(e=>e.tipo==="Encontro")||futuros[0];
 const outros=futuros.filter(e=>e!==destaque);
-const proximo=outros[0];
+const proximo=outros.find(e=>e.tipo!=="Encontro")||outros[0];
 
 /* ---------- fotos ---------- */
 const fig=(k,cls="ph")=>`<figure class="${cls}" data-k="${k}"><img src="${foto(k)}" alt="${FOTOS[k]}" loading="lazy"><figcaption>${FOTOS[k]}</figcaption></figure>`;
@@ -761,15 +764,15 @@ function renderFeatured(){
 /* ---------- carrossel ---------- */
 let filtro="Todos";
 function renderFilters(){
-  const areas=["Todos",...new Set(outros.map(e=>e.area))];
+  const areas=["Todos",...new Set(futuros.map(e=>e.area))];
   $("#filters").innerHTML=areas.map(a=>`<button class="chip ${a===filtro?"on":""}" data-a="${a}">${a}</button>`).join("");
   $("#filters").onclick=ev=>{const b=ev.target.closest(".chip"); if(!b)return; filtro=b.dataset.a; renderFilters(); renderTrack(); $("#track").scrollLeft=0;};
 }
 function renderTrack(){
-  const lista=outros.filter(e=>filtro==="Todos"||e.area===filtro);
+  const lista=futuros.filter(e=>filtro==="Todos"||e.area===filtro);
   $("#track").innerHTML=lista.map(e=>`
     <a class="card" href="#/evento/${e.slug}">
-      <div class="thumb"><img src="${e.img}" alt="" loading="lazy"><span class="tag ${e===proximo?"":"dark"}">${e===proximo?"Próximo":e.tipo}</span>
+      <div class="thumb"><img src="${e.img}" alt="" loading="lazy"><span class="tag ${e===proximo?"":e.tipo==="Encontro"?"enc":"dark"}">${e===proximo?"Próximo":e.tipo==="Encontro"?"Em destaque":e.tipo}</span>
         <span class="dbadge"><b>${String(e.d0.getDate()).padStart(2,"0")}</b><small>${MESES[e.d0.getMonth()].slice(0,3)}</small></span></div>
       <div class="body">
         <span class="tech">${e.techCurto||e.tech}</span>
@@ -793,7 +796,7 @@ $("#track").addEventListener("scroll",()=>requestAnimationFrame(updateNav),{pass
 window.addEventListener("resize",updateNav);
 
 /* ---------- calendário completo ---------- */
-$("#agendaRows").innerHTML=AGENDA.map(e=>`<tr class="${e.d1<hoje?"past":""}"><td>${periodo(e).replace(/ de \d{4}$/,"")}</td><td>${e.titulo}</td><td>${e.local}</td><td>${e.dias} dias</td><td>Limitadas</td><td>${e.d1<hoje?"Encerrado":`<a href="#/evento/${e.slug}">Inscrever</a>`}</td></tr>`).join("");
+$("#agendaRows").innerHTML=AGENDA.map(e=>`<tr class="${e.d1<hoje?"past":""} ${e.tipo==="Encontro"?"enc":""}"><td>${periodo(e).replace(/ de \d{4}$/,"")}</td><td>${e.tipo==="Encontro"?`<span class="tag">Encontro</span> <b>${e.titulo}</b>`:e.titulo}</td><td>${e.local}</td><td>${e.dias} dias</td><td>Limitadas</td><td>${e.d1<hoje?"Encerrado":`<a href="#/evento/${e.slug}">Inscrever</a>`}</td></tr>`).join("");
 $("#btnAgenda").onclick=()=>$("#agendaBox").classList.toggle("open");
 
 /* ---------- página de cada evento ---------- */
