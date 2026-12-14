@@ -291,6 +291,22 @@ html{overflow-x:clip}
 #vk-ev .lb img{max-width:min(1200px,100%);max-height:80vh;border-radius:8px}
 #vk-ev .lb p{color:#cfdde1;font-size:14px}
 #vk-ev .lb button{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;line-height:1}
+#vk-ev .std{padding:90px 0;background:linear-gradient(180deg,#fff 0,#fff 18%,var(--bg-soft) 18%)}
+#vk-ev .std-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+#vk-ev .std-art{display:block;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(11,31,39,.22);transition:transform .3s}
+#vk-ev .std-art:hover{transform:translateY(-4px)}
+#vk-ev .std h2{font-size:40px;line-height:1.12;font-weight:400;color:var(--primary);margin:16px 0 14px;letter-spacing:-.5px}
+#vk-ev .std h2 b{font-weight:700}
+#vk-ev .std-date{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--accent-dark);font-size:16px;margin-bottom:16px}
+#vk-ev .std-date svg{width:18px;height:18px}
+#vk-ev .std ul{list-style:none;margin:20px 0 28px;display:grid;gap:10px}
+#vk-ev .std li{display:flex;gap:10px;align-items:flex-start;color:var(--primary);font-weight:500;font-size:14px}
+#vk-ev .std li svg{width:18px;height:18px;color:var(--accent);flex:none;margin-top:3px}
+#vk-ev .std .actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+#vk-ev .arte{margin:0 0 20px;border-radius:12px;overflow:hidden;box-shadow:0 20px 40px rgba(11,31,39,.15)}
+#vk-ev .logos{display:flex;flex-wrap:wrap;gap:6px}
+#vk-ev .logos span{font-size:12px;font-weight:600;color:var(--primary);background:#fff;border:1px solid #e3e9ec;border-radius:30px;padding:5px 11px;line-height:1.3}
+#vk-ev .card .tag.enc{background:#fff;color:var(--primary)}
 #vk-ev .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 #vk-ev .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){#vk-ev .reveal{opacity:1;transform:none}
@@ -307,6 +323,8 @@ html{overflow-x:clip}
 #vk-ev .track{grid-auto-columns:calc((100% - 24px)/2)}
 #vk-ev .news-grid{grid-template-columns:1fr}
 #vk-ev .aside-box{position:static}
+#vk-ev .std-grid{grid-template-columns:1fr;gap:34px}
+#vk-ev .std-art{max-width:420px}
 #vk-ev .practice .intro{grid-template-columns:1fr;gap:16px}
 #vk-ev .mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
 #vk-ev .mosaic .ph:nth-child(4){grid-row:span 1}
@@ -340,6 +358,8 @@ html{overflow-x:clip}
 #vk-ev .ev-gal .grid{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:150px}
 #vk-ev .ev-gal .ph:first-child{grid-column:span 2;grid-row:span 1}
 #vk-ev .ev-gal .ph:nth-child(4){grid-column:span 2}
+#vk-ev .std{padding:60px 0}
+#vk-ev .std h2{font-size:30px}
 #vk-ev .agenda{overflow-x:auto}
 #vk-ev .agenda table{min-width:620px}}
 #vk-ev{font-family:"Noto Sans",sans-serif;font-size:15px;line-height:25px;color:var(--text);background:#fff}
@@ -388,9 +408,12 @@ html{overflow-x:clip}
       <div class="track" id="track"></div>
       <div class="dots" id="dots"></div>
       <div class="agenda-toggle"><button class="link-arrow" id="btnAgenda" style="background:none;border-top:0;border-left:0;border-right:0;cursor:pointer">Ver calendário 2027 completo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4"/></svg></button></div>
-      <div class="agenda" id="agendaBox"><table><thead><tr><th>Data</th><th>Treinamento</th><th>Local</th><th>Duração</th><th>Vagas</th><th></th></tr></thead><tbody id="agendaRows"></tbody></table></div>
+      <div class="agenda" id="agendaBox"><table><thead><tr><th>Data</th><th>Evento</th><th>Local</th><th>Duração</th><th>Vagas</th><th></th></tr></thead><tbody id="agendaRows"></tbody></table></div>
     </div>
   </section>
+
+  <!-- SAVE THE DATE - ENCONTRO -->
+  <section class="std" id="std"></section>
 
   <!-- NA PRÁTICA (fotos reais) -->
   <section class="practice">
@@ -418,7 +441,7 @@ html{overflow-x:clip}
         <h2>Encontros Vitek: Conhecimento técnico para manter a indústria em movimento.</h2>
         <p>O Encontro Vitek reúne especialistas, profissionais e empresas para discutir manutenção preditiva, confiabilidade industrial, tecnologias aplicadas e os novos caminhos da engenharia de manutenção.</p>
         <p>Com palestras técnicas, conteúdos gerenciais, estudos de aplicação e troca de experiências, o evento aproxima conhecimento, inovação e prática industrial para quem busca antecipar falhas, reduzir riscos e tomar decisões mais seguras.</p>
-        <a class="link-arrow" href="#agenda">Veja nossos encontros <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        <a class="link-arrow" href="#/evento/encontro-jun-2027">Veja o próximo Encontro <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
       </div>
     </div>
   </section>
@@ -604,6 +627,30 @@ const FOTOS={
 };
 const foto=k=>`https://ericslacerdaa.github.io/vitek-cursos-eventos/assets/fotos/${k}.jpg`;
 
+/* ---------- Encontro Vitek ---------- */
+CURSOS["encontro"] = {
+  curto:"XXIX Encontro Vitek",
+  tech:"ENCONTRO VITEK", area:"Encontro", tipo:"Encontro",
+  titulo:"XXIX Encontro Vitek de Tecnologias Preditivas",
+  chamada:"Tecnologia preditiva de ponta, cases reais e conexões que aceleram sua carreira.",
+  img:"https://ericslacerdaa.github.io/vitek-cursos-eventos/assets/fotos/card-encontro.jpg",
+  arte:"https://ericslacerdaa.github.io/vitek-cursos-eventos/assets/fotos/encontro-2027-save-the-date.jpg",
+  produto:{rotulo:"Parceiros tecnológicos", img:"https://ericslacerdaa.github.io/vitek-cursos-eventos/assets/fotos/g-demo.jpg", nome:"Atten2 · Bently Nevada · PdMA · RDI Technologies",
+    texto:"Fabricantes representados pela Vitek apresentam novidades, expõem seus equipamentos e conduzem os workshops práticos do terceiro dia."},
+  galeria:["g-turma","g-palestra","g-networking","g-plateia"],
+  descricao:"Três dias de palestras técnicas e gerenciais, cases reais da indústria e workshops práticos com as principais tecnologias de manutenção preditiva. O Encontro Vitek reúne especialistas, fabricantes e profissionais de manutenção e confiabilidade de todo o Brasil para trocar experiências e conhecer o que há de mais novo no setor.",
+  paraQuem:"Profissionais de manutenção preditiva e confiabilidade: gerentes, coordenadores, supervisores, engenheiros e técnicos.",
+  certificado:"Certificado de participação.",
+  cargaFixa:"Palestras, cases e workshops",
+  contato:{email:"encontro@vitek.com.br", fone:"(31) 3281-9022"},
+  empresas:["Petrobras","Vale","CSN","Braskem","Itaipu Binacional","Samarco","Novelis","Hydro Alunorte","MRS Logística","Salobo Metais","Termorio","MRN","Bently Nevada","Atten2"],
+  programa:[
+    ["Dia 1 · 8 de junho - Abertura e palestras técnicas",["Credenciamento e abertura oficial","Palestras de especialistas da Vitek e dos fabricantes parceiros","Cases reais de aplicação em mineração, siderurgia, óleo e gás e energia","Fotos oficiais e coquetel de confraternização"]],
+    ["Dia 2 · 9 de junho - Cases da indústria",["Monitoramento online e gestão de ativos críticos","Análise de vibração, óleo e motores elétricos na prática","Motion Amplification®, gêmeo digital e inteligência artificial aplicada à manutenção","Coffee breaks e networking com profissionais do setor"]],
+    ["Dia 3 · 10 de junho - Workshops práticos",["Análise de óleo online - Atten2","Análise de vibração avançada com Motion Amplification® - RDI","Motores elétricos: testes estáticos e dinâmicos - PdMA MCEmax","Workshop Bently Nevada"]]
+  ]
+};
+
 /* ---------- Agenda 2027 (planilha Agenda_Treinamentos_Vitek_2027) ---------- */
 const LOCAL = "Vitek Academy · Belo Horizonte/MG";
 const AGENDA = [
@@ -611,6 +658,7 @@ const AGENDA = [
   {curso:"rdi-1",  ini:"2027-03-16", fim:"2027-03-18", dias:3},
   {curso:"rdi-2",  ini:"2027-04-13", fim:"2027-04-15", dias:3},
   {curso:"turbo",  ini:"2027-05-04", fim:"2027-05-05", dias:2},
+  {curso:"encontro", ini:"2027-06-08", fim:"2027-06-10", dias:3, local:"Belo Horizonte/MG"},
   {curso:"pdma-2", ini:"2027-06-29", fim:"2027-06-30", dias:2},
   {curso:"rdi-1",  ini:"2027-07-27", fim:"2027-07-29", dias:3},
   {curso:"pdma-1", ini:"2027-08-10", fim:"2027-08-11", dias:2},
@@ -621,7 +669,7 @@ const AGENDA = [
 ].map(e=>{
   const c=CURSOS[e.curso], d0=new Date(e.ini+"T00:00:00"), d1=new Date(e.fim+"T23:59:59");
   const mes=d0.toLocaleDateString("pt-BR",{month:"short"}).replace(".","");
-  return {...c, ...e, tipo:"Treinamento", local:LOCAL, vagas:8, d0, d1,
+  return {...c, ...e, tipo:c.tipo||"Treinamento", local:e.local||LOCAL, vagas:8, d0, d1,
     slug:`${e.curso}-${mes}-${d0.getFullYear()}`,
     carga: c.cargaFixa || `${e.dias*8} horas`};
 });
@@ -705,7 +753,7 @@ function renderTrack(){
   const lista=futuros.filter(e=>filtro==="Todos"||e.area===filtro);
   $("#track").innerHTML=lista.map(e=>`
     <a class="card" href="#/evento/${e.slug}">
-      <div class="thumb"><img src="${e.img}" alt="" loading="lazy"><span class="tag ${e===proximo?"":"dark"}">${e===proximo?"Próximo":e.tipo}</span>
+      <div class="thumb"><img src="${e.img}" alt="" loading="lazy"><span class="tag ${e===proximo?"":e.tipo==="Encontro"?"enc":"dark"}">${e===proximo?"Próximo":e.tipo}</span>
         <span class="dbadge"><b>${String(e.d0.getDate()).padStart(2,"0")}</b><small>${MESES[e.d0.getMonth()].slice(0,3)}</small></span></div>
       <div class="body">
         <span class="tech">${e.techCurto||e.tech}</span>
@@ -728,6 +776,21 @@ $("#next").onclick=()=>$("#track").scrollBy({left:pageW()});
 $("#track").addEventListener("scroll",()=>requestAnimationFrame(updateNav),{passive:true});
 window.addEventListener("resize",updateNav);
 
+/* ---------- faixa do Encontro ---------- */
+(function(){
+  const e=futuros.find(x=>x.tipo==="Encontro"); if(!e){$("#std").remove();return}
+  $("#std").innerHTML=`<div class="wrap std-grid">
+    <a class="std-art reveal" href="#/evento/${e.slug}"><img src="${e.arte}" alt="${e.titulo}" loading="lazy"></a>
+    <div class="reveal">
+      <span class="tag">Save the date</span>
+      <h2>${e.titulo.replace(" de Tecnologias Preditivas","")}<br><b>de Tecnologias Preditivas</b></h2>
+      <div class="std-date">${ICON.cal}${periodo(e)} · ${e.local}</div>
+      <p>${e.descricao}</p>
+      <ul>${["Palestras técnicas e gerenciais com especialistas","Cases reais de grandes indústrias do Brasil","Workshops práticos com Atten2, RDI, PdMA e Bently Nevada","Networking com profissionais de manutenção e confiabilidade"].map(x=>`<li>${ICON.ok}${x}</li>`).join("")}</ul>
+      <div class="actions"><a class="btn lg" href="#/evento/${e.slug}">Garanta sua vaga ${ICON.arrow}</a><span class="vagas light"><i></i>Vagas limitadas</span></div>
+    </div></div>`;
+})();
+
 /* ---------- calendário completo ---------- */
 $("#agendaRows").innerHTML=AGENDA.map(e=>`<tr class="${e.d1<hoje?"past":""}"><td>${periodo(e).replace(/ de \d{4}$/,"")}</td><td>${e.titulo}</td><td>${e.local}</td><td>${e.dias} dias</td><td>Limitadas</td><td>${e.d1<hoje?"Encerrado":`<a href="#/evento/${e.slug}">Inscrever</a>`}</td></tr>`).join("");
 $("#btnAgenda").onclick=()=>$("#agendaBox").classList.toggle("open");
@@ -741,7 +804,7 @@ function renderEvento(e){
     <div class="wrap">
       <div>
         <button class="back" data-home>${ICON.back} Todos os cursos e eventos</button><br>
-        <span class="tag">${e.tipo} · Vitek Academy</span>
+        <span class="tag">${e.tipo==="Encontro"?"Encontro · Vitek":e.tipo+" · Vitek Academy"}</span>
         <div class="kicker">${e.titulo}</div>
         <h1>${e.chamada}</h1>
         <p class="lead">${e.descricao}</p>
@@ -784,20 +847,21 @@ function renderEvento(e){
     <div class="wrap">
       <div>
         <div class="stripes"></div>
-        <h2>Sobre o <b>treinamento</b></h2>
+        <h2>Sobre o <b>${e.tipo==="Encontro"?"encontro":"treinamento"}</b></h2>
         <p>${e.descricao}</p>
         <h2 style="margin-top:34px">Para quem <b>é?</b></h2>
         <p>${e.paraQuem}</p>
         <div class="equip">
           <div class="ei"><img src="${e.produto.img}" alt="${e.produto.nome}"></div>
-          <div><small>Equipamento utilizado em sala</small><h4>${e.produto.nome}</h4><p>${e.produto.texto}</p></div>
+          <div><small>${e.produto.rotulo||"Equipamento utilizado em sala"}</small><h4>${e.produto.nome}</h4><p>${e.produto.texto}</p></div>
         </div>
         <div class="prog">
-          <h2 style="margin-top:34px">Conteúdo <b>programático</b></h2>
+          <h2 style="margin-top:34px">${e.tipo==="Encontro"?"Formato da <b>programação</b>":"Conteúdo <b>programático</b>"}</h2>
+          ${e.tipo==="Encontro"?'<p style="font-size:13px">A grade completa, com palestrantes e horários, será divulgada em breve.</p>':""}
           ${e.programa.map((p,i)=>`<details ${i===0&&p[1].length?"open":""} class="${p[1].length?"":"empty"}"><summary>${p[0]}</summary>${p[1].length?`<ul>${p[1].map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</details>`).join("")}
         </div>
       </div>
-      <aside><div class="aside-box">
+      <aside>${e.arte?`<figure class="arte"><img src="${e.arte}" alt="${e.titulo} - ${periodo(e)}"></figure>`:""}<div class="aside-box">
         <h4>Informações</h4>
         <ul>
           <li>${ICON.cal}<span>${periodo(e)}</span></li>
@@ -806,16 +870,17 @@ function renderEvento(e){
           <li>${ICON.seat}<span>Vagas limitadas · turmas reduzidas</span></li>
           <li>${ICON.award}<span>${e.certificado}</span></li>
         </ul>
+        ${e.empresas?`<h4 style="margin-top:22px">Já apresentaram cases no Encontro</h4><div class="logos">${e.empresas.map(x=>`<span>${x}</span>`).join("")}</div>`:""}
         ${outras.length?`<h4 style="margin-top:22px">Outras turmas em 2027</h4><ul>${outras.map(o=>`<li>${ICON.cal}<a href="#/evento/${o.slug}" style="color:var(--accent);font-weight:700">${periodo(o)}</a></li>`).join("")}</ul>`:""}
-        <div class="contact">Dúvidas sobre inscrição, turmas fechadas ou in company?<br><a href="mailto:${EMAIL_TREINAMENTO}">${EMAIL_TREINAMENTO}</a><br><a href="https://wa.me/${WHATS_TREINAMENTO}" target="_blank" rel="noopener">WhatsApp (31) 98773-1049</a></div>
+        ${e.contato?`<div class="contact">Informações e inscrições:<br><a href="mailto:${e.contato.email}">${e.contato.email}</a><br>Tel. ${e.contato.fone}</div>`:`<div class="contact">Dúvidas sobre inscrição, turmas fechadas ou in company?<br><a href="mailto:${EMAIL_TREINAMENTO}">${EMAIL_TREINAMENTO}</a><br><a href="https://wa.me/${WHATS_TREINAMENTO}" target="_blank" rel="noopener">WhatsApp (31) 98773-1049</a></div>`}
       </div></aside>
     </div>
   </section>
   <section class="ev-gal">
     <div class="wrap">
       <div class="stripes"></div>
-      <h2 class="sec-title" style="font-size:34px">Como é o <b>treinamento</b></h2>
-      <div class="grid"><figure class="ph" data-k=""><img src="${e.img}" alt=""><figcaption>${e.curto}</figcaption></figure>${e.galeria.slice(0,3).map(k=>fig(k)).join("")}</div>
+      <h2 class="sec-title" style="font-size:34px">Como é o <b>${e.tipo==="Encontro"?"Encontro":"treinamento"}</b></h2>
+      <div class="grid"><figure class="ph" data-k=""><img src="${e.img}" alt=""><figcaption>${e.tipo==="Encontro"?"Participantes do XXVIII Encontro (2026)":e.curto}</figcaption></figure>${e.galeria.slice(0,3).map(k=>fig(k)).join("")}</div>
     </div>
   </section>`;
   bindForm(e);
